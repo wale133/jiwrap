@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
@@ -18,8 +17,9 @@ import {
   Printer,
   Layers3,
   Instagram,
-  Facebook,
-  Linkedin,
+  Phone,
+  MapPin,
+  MessageCircle,
 } from 'lucide-react';
 
 import { createClient } from '@/lib/supabase/client';
@@ -27,6 +27,7 @@ import { createClient } from '@/lib/supabase/client';
 type Category = {
   id: string;
   name: string;
+  slug: string;
   description: string | null;
   image_url: string | null;
 };
@@ -34,6 +35,7 @@ type Category = {
 type Product = {
   id: string;
   name: string;
+  slug: string;
   category: string;
   price: number;
   unit: string;
@@ -76,7 +78,7 @@ export default function Home() {
         const { data: categoryData, error: categoryError } =
           await supabase
             .from('categories')
-            .select('id, name, description, image_url')
+            .select('id, name, slug, description, image_url')
             .eq('is_active', true)
             .order('sort_order', { ascending: true });
 
@@ -90,7 +92,7 @@ export default function Home() {
           await supabase
             .from('products')
             .select(
-              'id, name, category_id, price, short_description, is_featured'
+              'id, name, slug, category_id, price, short_description, is_featured'
             )
             .eq('status', 'published')
             .order('created_at', { ascending: false });
@@ -148,6 +150,7 @@ export default function Home() {
             return {
               id: product.id,
               name: product.name,
+              slug: product.slug,
               category: categoryName,
               price: Number(product.price),
               unit: 'Custom order',
@@ -483,8 +486,7 @@ export default function Home() {
           )}
         </div>
       </section>
-
-      {/* FEATURED PRODUCTS */}
+            {/* FEATURED PRODUCTS */}
       <section className="section wrap" id="shop">
         <div className="section-heading products-heading">
           <div>
@@ -546,7 +548,7 @@ export default function Home() {
               {filteredProducts.map((product) => (
                 <article className="product-card" key={product.id}>
                   <a
-                    href="#custom"
+                    href={`/products/${encodeURIComponent(product.slug)}`}
                     className="product-image"
                     style={{
                       backgroundImage: `url(${product.image})`,
@@ -574,14 +576,14 @@ export default function Home() {
                         <small>{product.unit}</small>
                       </div>
 
-                      <button
+                      <a
                         className="add-button"
-                        onClick={() => setCartCount(cartCount + 1)}
-                        aria-label={`Add ${product.name} to cart`}
+                        href={`/products/${encodeURIComponent(product.slug)}`}
+                        aria-label={`View ${product.name}`}
                       >
-                        <ShoppingCart size={16} />
-                        <span>Add</span>
-                      </button>
+                        <ShoppingBag size={16} />
+                        <span>View</span>
+                      </a>
                     </div>
                   </div>
                 </article>
@@ -617,7 +619,7 @@ export default function Home() {
 
           <a
             className="button button-orange"
-            href="https://wa.me/2340000000000?text=Hello%20Jiwrap%2C%20I%20would%20like%20a%20custom%20printing%20or%20packaging%20quote."
+            href="https://wa.me/2348167244260?text=Hello%20Jiwrap%2C%20I%20would%20like%20a%20custom%20printing%20or%20packaging%20quote."
             target="_blank"
             rel="noreferrer"
           >
@@ -699,7 +701,6 @@ export default function Home() {
           <b>CORPORATE</b>
         </div>
       </section>
-
       {/* FOOTER */}
       <footer className="footer" id="help">
         <div className="footer-main wrap">
@@ -726,15 +727,69 @@ export default function Home() {
             </p>
 
             <div className="socials">
-              <a href="#instagram" aria-label="Instagram">
+              <a
+                href="https://www.instagram.com/jiwrap_brand/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+              >
                 <Instagram size={18} />
               </a>
-              <a href="#facebook" aria-label="Facebook">
-                <Facebook size={18} />
+
+              <a
+                href="https://www.tiktok.com/@jiwrap_brand"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TikTok"
+              >
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.57v13.67a2.9 2.9 0 0 1-2.9 2.9 2.9 2.9 0 1 1 2.9-2.9V12.1a6.46 6.46 0 1 0 3.57 5.77V10.9a8.37 8.37 0 0 0 4.9 1.58V8.9a4.84 4.84 0 0 1-1.13-.21z" />
+                </svg>
               </a>
-              <a href="#linkedin" aria-label="LinkedIn">
-                <Linkedin size={18} />
+            </div>
+
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '11px',
+                marginTop: '20px',
+              }}
+            >
+              <a
+                href="https://wa.me/2348167244260"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ display: 'flex', alignItems: 'center', gap: '9px' }}
+              >
+                <MessageCircle size={16} />
+                <span>08167244260</span>
               </a>
+
+              <a
+                href="tel:+2348167244260"
+                style={{ display: 'flex', alignItems: 'center', gap: '9px' }}
+              >
+                <Phone size={16} />
+                <span>Call Jiwrap</span>
+              </a>
+
+              <span
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '9px',
+                }}
+              >
+                <MapPin size={16} />
+                Lagos, Nigeria
+              </span>
             </div>
           </div>
 
