@@ -987,3 +987,363 @@
     border-radius: 9px;
   }
 }
+
+/* =========================================
+   JIWRAP ADMIN DASHBOARD — MOBILE IMPROVEMENTS
+   ========================================= */
+
+@media (max-width: 600px) {
+  .admin-layout {
+    width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+  }
+
+  .admin-sidebar {
+    width: 100%;
+    min-width: 0;
+    padding: 18px 16px;
+  }
+
+  .admin-sidebar h2 {
+    font-size: 21px;
+    margin-bottom: 18px;
+  }
+
+  .admin-sidebar nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    overflow: visible;
+    width: 100%;
+  }
+
+  .admin-sidebar nav a {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 11px 10px;
+    font-size: 11px;
+    line-height: 1.4;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-main {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .admin-topbar {
+    min-height: auto;
+    padding: 17px 16px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .admin-topbar h1 {
+    font-size: 17px;
+  }
+
+  .admin-topbar span {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-content {
+    width: 100%;
+    min-width: 0;
+    padding: 24px 16px;
+  }
+
+  .admin-content h2 {
+    font-size: 22px;
+    line-height: 1.3;
+  }
+
+  .admin-subtitle {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .admin-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 23px;
+  }
+
+  .admin-stat-card {
+    min-width: 0;
+    padding: 17px 13px;
+  }
+
+  .admin-stat-card h3 {
+    font-size: 11px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+
+  .admin-stat-card strong {
+    font-size: 26px;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-section-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  .admin-section-card {
+    min-width: 0;
+    padding: 19px;
+  }
+
+  .admin-section-card h3 {
+    font-size: 15px;
+  }
+
+  .admin-section-card p {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+}
+
+@media (max-width: 380px) {
+  .admin-sidebar nav {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-content {
+    padding: 20px 13px;
+  }
+
+  .admin-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-stat-card {
+    padding: 17px;
+  }
+
+  .admin-topbar {
+    padding: 15px 13px;
+  }
+}
+
+/* =========================================
+   JIWRAP PRODUCT MANAGEMENT — MOBILE
+   ========================================= */
+
+.product-list-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  background: #fff;
+  border: 1px solid #E7DED6;
+  border-radius: 10px;
+}
+
+.product-list-summary span {
+  color: #77716D;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.product-list-summary strong {
+  color: #651F35;
+  font-size: 23px;
+}
+
+.product-table-wrapper {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #fff;
+  border: 1px solid #E7DED6;
+  border-radius: 12px;
+}
+
+.product-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+}
+
+.product-table th,
+.product-table td {
+  padding: 16px;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid #F0EAE4;
+  font-size: 13px;
+}
+
+.product-table th {
+  background: #FBF9F6;
+  color: #77716D;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.product-table td strong,
+.product-table td small {
+  display: block;
+}
+
+.product-table td strong {
+  color: #25252A;
+  margin-bottom: 5px;
+}
+
+.product-table td small {
+  color: #77716D;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.product-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.product-status {
+  display: inline-flex;
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #F3EDE5;
+  color: #651F35;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.product-status-published {
+  background: #EAF6EE;
+  color: #247A43;
+}
+
+.product-status-draft {
+  background: #FFF4E5;
+  color: #996515;
+}
+
+.product-status-unpublished {
+  background: #F3EDE5;
+  color: #77716D;
+}
+
+.product-regular-price {
+  margin-top: 5px;
+  text-decoration: line-through;
+}
+
+.product-empty-state {
+  padding: 35px 20px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #E7DED6;
+  border-radius: 12px;
+}
+
+.product-empty-state h3 {
+  color: #651F35;
+  font-size: 19px;
+}
+
+.product-empty-state p {
+  color: #77716D;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .admin-products {
+    padding: 22px 14px;
+    min-width: 0;
+  }
+
+  .admin-products-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+
+  .admin-products-header h2 {
+    font-size: 23px;
+  }
+
+  .admin-products-header p {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 0;
+  }
+
+  .admin-products-header .admin-primary-button {
+    width: 100%;
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .product-list-summary {
+    padding: 15px;
+    margin-bottom: 16px;
+  }
+
+  .product-table-wrapper {
+    border-radius: 9px;
+  }
+
+  .product-table {
+    min-width: 650px;
+  }
+
+  .product-table th,
+  .product-table td {
+    padding: 13px 12px;
+    font-size: 12px;
+  }
+
+  .product-table td .admin-primary-button {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 14px;
+  }
+
+  .product-empty-state {
+    padding: 28px 17px;
+  }
+
+  .product-empty-state .admin-primary-button {
+    display: inline-flex;
+    justify-content: center;
+    min-height: 44px;
+    align-items: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .admin-products {
+    padding: 18px 11px;
+  }
+
+  .admin-products-header h2 {
+    font-size: 21px;
+  }
+
+  .product-list-summary strong {
+    font-size: 21px;
+  }
+}

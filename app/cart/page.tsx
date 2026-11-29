@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -24,7 +23,7 @@ import {
 
 import styles from './cart.module.css';
 
-const WHATSAPP_NUMBER = '2340000000000';
+const WHATSAPP_NUMBER = '2348167244260';
 
 const formatPrice = (price: number) =>
   `₦${price.toLocaleString('en-NG')}`;
@@ -33,7 +32,9 @@ export default function CartPage() {
   const [items, setItems] = useState<CartItem[]>([]);
 
   useEffect(() => {
-    const refreshCart = () => setItems(readCart());
+    const refreshCart = () => {
+      setItems(readCart());
+    };
 
     refreshCart();
 
@@ -94,7 +95,9 @@ Please guide me on payment and delivery.`;
       <section className={styles.container}>
         <div className={styles.heading}>
           <span className={styles.kicker}>YOUR SELECTION</span>
+
           <h1>Your shopping cart.</h1>
+
           <p>
             Review your products and quantities before placing your order.
           </p>
@@ -103,19 +106,26 @@ Please guide me on payment and delivery.`;
         {items.length === 0 ? (
           <div className={styles.empty}>
             <ShoppingBag size={42} strokeWidth={1.3} />
+
             <h2>Your cart is empty</h2>
+
             <p>
               You haven't added any products to your cart yet.
             </p>
+
             <Link href="/" className={styles.continueButton}>
-              Explore products <ArrowRight size={17} />
+              Explore products
+              <ArrowRight size={17} />
             </Link>
           </div>
         ) : (
           <div className={styles.layout}>
             <section className={styles.items}>
               <div className={styles.itemsHeading}>
-                <strong>Your products ({items.length})</strong>
+                <strong>
+                  Your products ({items.length})
+                </strong>
+
                 <button onClick={clearCart}>
                   Clear cart
                 </button>
@@ -131,7 +141,10 @@ Please guide me on payment and delivery.`;
                     className={styles.image}
                   >
                     {item.image ? (
-                      <img src={item.image} alt={item.name} />
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                      />
                     ) : (
                       <ShoppingBag size={30} />
                     )}
@@ -243,7 +256,10 @@ Please guide me on payment and delivery.`;
                 <ArrowRight size={18} />
               </a>
 
-              <Link href="/" className={styles.continueLink}>
+              <Link
+                href="/"
+                className={styles.continueLink}
+              >
                 Continue shopping
               </Link>
             </aside>

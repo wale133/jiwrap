@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -47,7 +46,7 @@ type Category = {
   name: string;
 };
 
-const WHATSAPP_NUMBER = '2340000000000';
+const WHATSAPP_NUMBER = '2348167244260';
 
 const formatPrice = (price: number) =>
   `₦${price.toLocaleString('en-NG')}`;
@@ -407,11 +406,13 @@ Please guide me on the next steps.`
                 </button>
               </div>
 
-              <p style={{
-                marginTop: '9px',
-                fontSize: '11px',
-                color: '#77716D'
-              }}>
+              <p
+                style={{
+                  marginTop: '9px',
+                  fontSize: '11px',
+                  color: '#77716D',
+                }}
+              >
                 Minimum order: {minimumQuantity}
                 {' · '}
                 Quantity increment: {quantityIncrement}

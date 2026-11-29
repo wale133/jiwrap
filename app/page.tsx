@@ -23,6 +23,12 @@ import {
 } from 'lucide-react';
 
 import { createClient } from '@/lib/supabase/client';
+import {
+  addToCart,
+  getCartCount,
+  readCart,
+  subscribeToCart,
+} from '@/lib/cart';
 
 type Category = {
   id: string;
@@ -40,6 +46,8 @@ type Product = {
   price: number;
   unit: string;
   image: string;
+  minimumOrderQuantity: number;
+  quantityIncrement: number;
   tag?: string;
 };
 
@@ -48,6 +56,7 @@ const naira = (value: number) =>
 
 export default function Home() {
   const [cartCount, setCartCount] = useState(0);
+  const [addedProductIds, setAddedProductIds] = useState<string[]>([]);
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [search, setSearch] = useState('');
@@ -59,6 +68,31 @@ export default function Home() {
   const [loadError, setLoadError] = useState('');
 
   const [heroVideo, setHeroVideo] = useState('');
+
+  // Keep cart count and product button states synchronized with the saved cart.
+  useEffect(() => {
+    const refreshCart = () => {
+      const cart = readCart();
+      setCartCount(getCartCount());
+      setAddedProductIds(cart.map((item) => item.productId));
+    };
+
+    refreshCart();
+    return subscribeToCart(refreshCart);
+  }, []);
+
+  const handleQuickAddToCart = (product: Product) => {
+    addToCart({
+      productId: product.id,
+      slug: product.slug,
+      name: product.name,
+      image: product.image,
+      price: product.price,
+      quantity: product.minimumOrderQuantity,
+      minimumOrderQuantity: product.minimumOrderQuantity,
+      quantityIncrement: product.quantityIncrement,
+    });
+  };
 
   // Load products and categories from Supabase.
   useEffect(() => {
@@ -92,7 +126,7 @@ export default function Home() {
           await supabase
             .from('products')
             .select(
-              'id, name, slug, category_id, price, short_description, is_featured'
+              'id, name, slug, category_id, price, short_description, is_featured, minimum_order_quantity, quantity_increment'
             )
             .eq('status', 'published')
             .order('created_at', { ascending: false });
@@ -157,6 +191,14 @@ export default function Home() {
               image:
                 productImage?.image_url ||
                 'https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=900&q=85',
+              minimumOrderQuantity: Math.max(
+                1,
+                Number(product.minimum_order_quantity || 1)
+              ),
+              quantityIncrement: Math.max(
+                1,
+                Number(product.quantity_increment || 1)
+              ),
               tag: product.is_featured ? 'Featured' : undefined,
             };
           }
@@ -213,8 +255,7 @@ export default function Home() {
       isMounted = false;
     };
   }, []);
-
-  // Load the homepage hero video configured from the admin dashboard.
+    // Load the homepage hero video configured from the admin dashboard.
   useEffect(() => {
     let isMounted = true;
 
@@ -343,7 +384,7 @@ export default function Home() {
 
             <a
               className="cart-link"
-              href="#shop"
+              href="/cart"
               aria-label={`Cart with ${cartCount} items`}
             >
               <ShoppingBag size={20} />
@@ -486,7 +527,8 @@ export default function Home() {
           )}
         </div>
       </section>
-            {/* FEATURED PRODUCTS */}
+
+      {/* FEATURED PRODUCTS */}
       <section className="section wrap" id="shop">
         <div className="section-heading products-heading">
           <div>
@@ -576,14 +618,57 @@ export default function Home() {
                         <small>{product.unit}</small>
                       </div>
 
-                      <a
-                        className="add-button"
-                        href={`/products/${encodeURIComponent(product.slug)}`}
-                        aria-label={`View ${product.name}`}
+                      <div
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '8px',
+                        }}
                       >
-                        <ShoppingBag size={16} />
-                        <span>View</span>
-                      </a>
+                        <button
+                          type="button"
+                          className="add-button"
+                          onClick={() => handleQuickAddToCart(product)}
+                          aria-label={
+                            addedProductIds.includes(product.id)
+                              ? `${product.name} is in cart`
+                              : `Add ${product.name} to cart`
+                          }
+                          style={{
+                            cursor: 'pointer',
+                            background: addedProductIds.includes(product.id)
+                              ? '#25252A'
+                              : '#651F35',
+                            color: '#FFFFFF',
+                            border: '1px solid #651F35',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            gap: '6px',
+                            whiteSpace: 'nowrap',
+                          }}
+                        >
+                          {addedProductIds.includes(product.id) ? (
+                            <Check size={16} />
+                          ) : (
+                            <ShoppingCart size={16} />
+                          )}
+                          <span>
+                            {addedProductIds.includes(product.id)
+                              ? 'Added to Cart'
+                              : 'Add to Cart'}
+                          </span>
+                        </button>
+
+                        <a
+                          className="add-button"
+                          href={`/products/${encodeURIComponent(product.slug)}`}
+                          aria-label={`View ${product.name}`}
+                        >
+                          <ShoppingBag size={16} />
+                          <span>View</span>
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </article>
@@ -598,8 +683,7 @@ export default function Home() {
           </>
         )}
       </section>
-
-      {/* CUSTOM ORDER CTA */}
+            {/* CUSTOM ORDER CTA */}
       <section className="custom-cta wrap" id="custom">
         <div className="custom-cta-copy">
           <span className="section-kicker light">
@@ -701,6 +785,7 @@ export default function Home() {
           <b>CORPORATE</b>
         </div>
       </section>
+
       {/* FOOTER */}
       <footer className="footer" id="help">
         <div className="footer-main wrap">
@@ -766,7 +851,11 @@ export default function Home() {
                 href="https://wa.me/2348167244260"
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ display: 'flex', alignItems: 'center', gap: '9px' }}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '9px',
+                }}
               >
                 <MessageCircle size={16} />
                 <span>08167244260</span>
@@ -774,7 +863,11 @@ export default function Home() {
 
               <a
                 href="tel:+2348167244260"
-                style={{ display: 'flex', alignItems: 'center', gap: '9px' }}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '9px',
+                }}
               >
                 <Phone size={16} />
                 <span>Call Jiwrap</span>
@@ -792,8 +885,7 @@ export default function Home() {
               </span>
             </div>
           </div>
-
-          <div className="footer-column">
+                    <div className="footer-column">
             <h4>Explore</h4>
             <a href="#shop">All products</a>
             <a href="#shop">Packaging</a>
